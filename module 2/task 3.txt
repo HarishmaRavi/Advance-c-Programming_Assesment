@@ -1,0 +1,16 @@
+Child Process — fork()
+fork() creates a new child process that is a copy of the parent. After fork(), both parent and child continue from the same point. Returns 0 to child and child's PID to parent. Used in shells, servers, and multiprocessing.
+
+Handling Common Signals
+Signals are software interrupts. Common ones: SIGINT (Ctrl+C), SIGTERM (terminate), SIGSEGV (segfault), SIGKILL (cannot be caught). Handled using signal() or sigaction(). SIGKILL and SIGSTOP cannot be ignored. 
+
+Kernel Crashes (Oops/Panic)
+A Kernel Oops is a recoverable error logged by the kernel. A Kernel Panic is unrecoverable — system halts. Caused by null pointer dereference, stack overflow, or faulty drivers. Investigated using dmesg logs.
+
+Time Complexity
+Measures how runtime grows with input size. O(1) = constant, O(n) = linear, O(n²) = quadratic, O(log n) = logarithmic. The prime search in Thread A is roughly O(n√n). Used to compare algorithmic efficiency.
+
+Locking Mechanism — Mutex vs Spinlock
+Both prevent race conditions in shared memory:
+Mutex: thread sleeps while waiting → good for long waits, saves CPU
+Spinlock: thread keeps checking in a loop → good for very short waits, wastes CPU if held long
